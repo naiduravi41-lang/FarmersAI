@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmersAI | Plant Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌿 FarmersAI</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#detect">Detect Disease</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">SMART AGRICULTURE WITH AI</span>
+        <h1>Protect Your Crops<br>
+        With <span>Artificial Intelligence</span></h1>
+        <p>Upload a plant leaf image and let our AI model
+        identify possible diseases within seconds.</p>
+        <a href="#detect" class="main-btn">Start Detection →</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+             alt="Green agricultural farm">
+    </div>
+</section>
+
+<section class="detect-section" id="detect">
+    <div class="section-heading">
+        <span class="tag">AI DISEASE SCANNER</span>
+        <h2>Detect Plant Diseases</h2>
+        <p>Upload a clear image of the plant leaf.</p>
+    </div>
+
+    <div class="upload-card">
+        <div class="upload-area" id="uploadArea">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <div id="uploadContent">
+                <div class="upload-icon">📷</div>
+                <h3>Upload Plant Image</h3>
+                <p>Drag and drop your image here or click below</p>
+                <button class="choose-btn" id="chooseBtn">
+                    Choose Image
+                </button>
+                <small>JPG, JPEG or PNG · Maximum 10 MB</small>
+            </div>
+            <img id="preview" alt="Selected plant image">
+        </div>
+
+        <button id="predictBtn" class="predict-btn" disabled>
+            🔍 Predict Disease
+        </button>
+
+        <div id="loading" class="loading" hidden>
+            Analyzing your plant image...
+        </div>
+
+        <div id="result" class="result" hidden>
+    <h3 id="resultTitle"></h3>
+
+    <p id="resultConfidence"></p>
+
+    <h4 class="advice-heading">
+        AI Analysis and Suggestion
+    </h4>
+
+    <p id="resultAdvice"></p>
+</div>
+        <p id="error" class="error" hidden></p>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <span class="tag">OUR TECHNOLOGY</span>
+    <h2>How FarmersAI Works</h2>
+    <div class="features">
+        <div class="feature">
+            <h3>📤 Upload</h3>
+            <p>Select a photograph of a plant leaf.</p>
+        </div>
+        <div class="feature">
+            <h3>🧠 AI Analysis</h3>
+            <p>Deep learning analyzes the leaf image.</p>
+        </div>
+        <div class="feature">
+            <h3>🌱 Results</h3>
+            <p>View the predicted plant condition.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>🌿 FarmersAI</h3>
+    <p>Empowering farmers through Artificial Intelligence.</p>
+    <small>AI predictions are advisory and should be verified.</small>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
