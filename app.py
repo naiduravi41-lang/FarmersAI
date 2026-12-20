@@ -20,7 +20,8 @@ app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 # Load trained AI model
 print("Loading FarmersAI model...")
-model = load_model(MODEL_PATH)
+model = load_model(MODEL_PATH, compile=False)
+print("FarmersAI model loaded successfully!")
 
 # Load disease class names
 with open(CLASS_NAMES_PATH, "r") as file:
